@@ -1,0 +1,14 @@
+A clean, high-end 16:9 key visual for a Japanese enterprise IT webinar recapping a big annual technology conference. Cinematic dark navy (#08111F) background.
+
+ABSOLUTELY NO TEXT. Do not draw any letters, words, numbers, labels, captions, logos, watermarks, badges, banners or annotation boxes. Zero characters of any language anywhere in the image. Symbols and shapes only.
+
+STRICT LAYOUT — the left 45% of the canvas must stay almost EMPTY:
+- LEFT 45%: nearly flat deep navy gradient with only a very faint circuit texture at low opacity. No objects, no glow sources. This area will hold large headline text added later.
+- RIGHT 55%: the entire illustration lives here, with comfortable margins.
+
+Illustration on the right side only, showing two layers joined together:
+- Bottom layer (infrastructure): a compact row of sleek on-premises server racks and a small edge device on a dark glossy floor, cool white-blue rim light, thin network lines running from them up into a large luminous blue polygonal cloud above.
+- Top layer (AI): inside and around the cloud, several small glowing autonomous agent orbs (soft violet and cyan spheres with a subtle inner core), connected to each other by fine light threads, one of them hovering near a laptop silhouette to suggest local AI on a PC.
+- A subtle stage-like spotlight glow and fine confetti-like light particles in the upper right, evoking the excitement of a keynote that just ended. Keep it elegant, not party-like.
+
+Style: premium tech keynote visual, cinematic rim lighting, deep navy base with cyan, violet and soft amber accents, gentle bloom, lots of negative space, high contrast between the empty left side and the illuminated right side.
