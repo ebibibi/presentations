@@ -22,7 +22,7 @@
 
 **高添 修 氏**（日本マイクロソフト株式会社）
 
-Azure Local、Azure Arc、Windows Server など、ハイブリッド／エッジの基盤まわりの Ignite 2026 発表を解説いただきます。
+Azure Local、Azure Arc、Windows Server、Azure SRE Agent など、AI以外のハイブリッド／エッジ基盤まわりの Ignite 2026 発表を解説いただきます。
 
 ### 2. AIエージェントは「どこで動かし、誰として管理するか」へ — 胡田の Ignite 2026 注目ポイント
 
