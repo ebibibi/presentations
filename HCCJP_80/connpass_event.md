@@ -41,7 +41,7 @@
 
 YouTube Live（HCCJPチャンネル）で配信します。参加登録なしでもご覧いただけますが、資料共有や次回のご案内のためConnpassからの参加登録をおすすめします。
 
-配信URL: 決まりしだい掲載します
+配信URL: https://www.youtube.com/watch?v=zZk_JwX-kWo
 
 当日は FlowAsk で匿名の質問・投票を受け付けます。気になったことはなんでもどうぞ！
 
