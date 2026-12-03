@@ -1,0 +1,412 @@
+---
+marp: true
+theme: default
+paginate: true
+header: "HCCJP 第80回 | Ignite 2026 — AIエージェントの世界観"
+footer: "ハイブリッドクラウド研究会"
+style: |
+  section, section h1, section h2, section h3, section p, section li, section td, section th, section blockquote {
+    font-family: YuGothic, "Yu Gothic", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+  }
+  section code, section pre { font-family: Consolas, "Courier New", monospace; }
+  section { font-size: 26px; }
+  section.small { font-size: 21px; }
+  section.lead { justify-content: center; text-align: center; }
+  section blockquote { font-size: 0.85em; color: #444; border-left: 6px solid #0078d4; }
+  section h1 { color: #0078d4; }
+---
+
+<!-- _class: lead -->
+
+# AIエージェントは「どこで動かし、誰として管理するか」へ
+
+## 胡田の Microsoft Ignite 2026 注目ポイント
+
+HCCJP 第80回勉強会｜2026年12月11日
+
+胡田 昌彦
+
+---
+
+# 今日の前提
+
+- 対象は **AIエージェント**（Azure Local・Arc・Windows Server・SRE Agent は高添さんパート）
+- 発表は**提供段階がバラバラ**。各スライドに必ず書きます
+  - 🟢 **GA**（正式提供） / 🟡 **プレビュー** / 🔵 **予定**（時期のみ発表）
+- 情報は **2026-12-03 時点の公式ブログ・Learn**。私は**まだ実機で試していないもの**が多いです
+- 各スライドの **📎 原文** から、Microsoft の言葉に直接当たれます
+
+<!--
+自分も勉強中という前提で話す。「GAと書いてあってもテナントへの展開は順次」も最初に一言。
+-->
+
+---
+
+# 結論から：Microsoft の世界観を一言で
+
+> **エージェントを「社員のように」迎え入れる。**
+> ID を与え、居場所（PC・クラウドPC・ホスト）を与え、台帳で管理し、成果と費用を測る。
+
+- 作る場所・動かす場所・管理する場所を、**全部 Microsoft の中に用意した**
+- 私たちの仕事は「エージェントを自作する」より「**どこで動かし、誰として管理するか**を決める」へ
+
+> "The future of work is people and agent collaboration."（仕事の未来は、人とエージェントの協働だ）
+
+📎 原文: [Copilot at Microsoft Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)
+
+---
+
+<!-- _class: small -->
+
+# 全体地図：4つの層で見る
+
+| 層 | 何をする | 主な製品（今回の発表） |
+|---|---|---|
+| ① **入口** | 人が AI に仕事を頼む | Copilot（Home・Cowork）、Teams、Windows、Edge |
+| ② **文脈** | 会社の事情を AI に渡す | **Microsoft IQ**（Work / Fabric / Foundry / Web IQ） |
+| ③ **作る・動かす** | エージェントやアプリを作り、実行する | **Foundry**、Copilot Studio、**Functions Hosted Skills**、**Copilot Managed Runtime**、**Windows**、**Windows 365 for Agents** |
+| ④ **管理する** | 台帳・ID・権限・データ保護・費用 | **Agent 365**、**Entra Agent ID**、Purview、Defender、Intune、Global Secure Access |
+
+- 今日は ③ と ④ が中心。② は1枚だけ
+- ポイント：**④ はどの作り方のエージェントにも効く「上の層」**（Microsoft 以外のエージェントも対象）
+
+📎 原文: [Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/) ／ [Microsoft IQ](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/)
+
+---
+
+# Microsoft 自身の言葉で見る世界観
+
+| 領域 | 公式の一文 | 意味 |
+|---|---|---|
+| Copilot | "The future of work is people and agent collaboration." | 人とエージェントが一緒に働く |
+| Agent 365 | "the observability platform for AI" | AI 全体を見渡す管理基盤 |
+| Security | "**Agents are the new insiders.**" | エージェントは新しい「内部の人」。ミスも乗っ取りもある |
+| Windows | "we're building Windows to be the OS for hybrid intelligence" | Windows はローカルとクラウドの AI をつなぐ OS へ |
+
+→ 「便利な AI」と「統制される社員としての AI」が**同じ発表の中でセット**になっている
+
+📎 原文: [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) ／ [Security](https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/) ／ [Windows](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/)
+
+---
+
+<!-- _class: lead -->
+
+# 1. 作る
+
+Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
+
+---
+
+# Foundry：エージェントの入口は2つ
+
+| | **Prompt agent**（Copilot harness） | **Hosted agent** |
+|---|---|---|
+| 書くもの | 知識・スキル・ツールの設定 | 自分のコード（Agent Framework、LangGraph など） |
+| 処理ループ | **Microsoft が動かす** | 自分のコードを Foundry が動かす |
+| 段階 | 🟡 プレビュー（harness） | 🟢 GA（実行基盤） |
+
+> "Microsoft runs the agent loop and sandbox; you bring the knowledge, reusable skills, and connected tools"
+> （処理ループとサンドボックスは Microsoft が動かす。あなたは知識・スキル・ツールを持ってくる）
+
+- 音声エージェント 🟢 GA、Computer use／ブラウザー自動化 🟢 GA
+
+📎 原文: [What's new in Foundry Agent Service at Ignite 2026](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/)
+
+---
+
+<!-- _class: small -->
+
+# Hosted agent が「本番で使える」側へ
+
+| 機能 | 段階 | ひとことで |
+|---|---|---|
+| サブネット IP の共有 | 🟢 GA | /24 で約250 → **約60,000 セッション**（計画値） |
+| 送信先の制御（egress） | 🟢 GA | 「このホスト以外に出さない」をエージェントの**外側**で強制 |
+| 長時間ジョブの再開 | 🟢 GA | クラッシュ・再デプロイ後も続きから。アイドル最大4時間 |
+| メモリスナップショット | 🟡 プレビュー | コールドスタート短縮 |
+| 社内 CA の信頼 | 🟡 プレビュー | 社内証明書の API・MCP サーバーへ安全に接続 |
+| Azure Policy で egress を統制 | 🟡 プレビュー | サブスクリプション単位で設定を強制 |
+| **自社 AKS で動かす（BYO-AKS）** | 🔵 12月上旬に公開プレビュー予定 | 開発体験は Foundry のまま、実行は自社クラスター |
+
+> "A tool list isn't a network boundary."（ツール一覧はネットワーク境界ではない）
+
+📎 原文: [Hosted agents in Foundry Agent Service at Ignite 2026](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/)
+
+---
+
+# エージェントを「同僚」にする
+
+- 対応する Hosted agent は **Entra Agent ID・メールアドレス・Teams の在席表示・組織図上の位置**を持つ
+- **Microsoft 365 Resources for Agents**：専用のメールボックス・予定表・OneDrive
+- Copilot の **Autopilot**（常時動く個人用エージェント）も同じ考え方 🟡 Frontier で展開開始
+
+> "Supported hosted agents get their own Entra Agent ID, email address, Microsoft Teams presence, and place in the org chart"
+
+> "Each Autopilot has its own Microsoft Entra Agent ID and a named manager."
+> （Autopilot はそれぞれ自分の Agent ID と、名前の付いた上司を持つ）
+
+→ 「ツール」ではなく「**上司がいる社員**」として扱う設計
+
+📎 原文: [Foundry Agent Service](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Copilot at Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)
+
+---
+
+# Azure Functions Hosted Skills：ロジックが Markdown になる
+
+- `.agent.md` に **自然文の指示＋トリガー＋ツール** を書く → それが1つの関数になる
+- キュー・タイマー・HTTP・Blob・Event Grid などのイベントで起動
+- 共有する知識は `SKILL.md`。MCP サーバーやサンドボックスでのコード実行も使える
+- マネージド ID・監視・ゼロスケールなど Functions の運用機能がそのまま
+- 段階：🟡 **プレビュー**。プロジェクトは **Python v2** の関数アプリ
+
+> "In an .agent.md file, you provide natural-language instructions, a trigger configuration, and optional tool bindings."
+
+例：共有メールボックスに苦情が届く → 重要度を分類 → 担当キューへ回す
+
+📎 原文: [Azure Functions hosted skills（Learn）](https://learn.microsoft.com/en-us/azure/azure-functions/functions-hosted-skills) ／ [GitHub: Azure/azure-functions-skills](https://github.com/Azure/azure-functions-skills)
+
+---
+
+<!-- _class: small -->
+
+# 作り方の地図（胡田の整理）
+
+| こういうとき | 第一候補 | 段階 |
+|---|---|---|
+| コードを書かずに業務部門が作る | **Copilot Studio** | 🟢 既存（新機能は個別に確認） |
+| 会話するエージェントを設定中心で作る | **Foundry Prompt agent** | 🟡 harness はプレビュー |
+| 会話するエージェントを自分のコードで作る | **Foundry Hosted agent** | 🟢 GA |
+| イベントで動く処理の中に AI を入れる | **Functions Hosted Skills** | 🟡 プレビュー |
+| 自社アプリに harness を組み込む | **Microsoft Copilot SDK** | 発表（GA かは原文で未確認） |
+| **管理する**（どれで作っても） | **Agent 365** | 機能ごとに異なる |
+
+- 「チャットは Foundry、処理の中は Functions。これで2択」は**大筋は正しい**
+- ただし ①ノーコードの道がある ②Agent 365 は**作る場所ではなく管理する場所** ③プレビューが多い
+- 言い換えると：**実行基盤と管理を自作する時代が終わった**
+
+📎 原文: [Foundry](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Copilot SDK](https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/) ／ [Hosted skills](https://learn.microsoft.com/en-us/azure/azure-functions/functions-hosted-skills)
+
+---
+
+<!-- _class: lead -->
+
+# 2. 社内アプリ
+
+Copilot Code で作り、Copilot Managed Runtime で統制下に置く
+
+---
+
+<!-- _class: small -->
+
+# Copilot Code ＋ Copilot Managed Runtime
+
+| | 役割 | 段階 |
+|---|---|---|
+| **Copilot Code** | 話すとアプリができる | 🔵「数週間で GA」と発表（12/3 の Learn は Frontier プレビュー） |
+| **Managed Runtime** | Microsoft がホスト。Entra 認証・共有・接続ポリシー・監査 | 🟢 **GA**（テナントへ順次展開） |
+| Fabric 連携 | アプリのデータ保存先 | 🟡 Frontier 公開プレビュー |
+| Studio の CLI 発行 | ローカル開発 → Copilot Studio へ | 🟡 公開プレビュー |
+| Code Agents | Runtime 上で自作エージェント | 🟡 アーリーアクセス（申込制） |
+
+> "Microsoft Copilot Managed Runtime is generally available and beginning to roll out to tenants."
+
+- **作る場所と動かす場所を分けた**のがミソ。Cowork・Studio・GitHub Copilot・他社ツールで作っても同じ基盤へ
+- 統制があっても**アプリの中身の正しさの確認は別**
+
+📎 原文: [Runtime GA](https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846) ／ [Copilot Code（Learn）](https://learn.microsoft.com/en-us/copilot/code/overview) ／ [既定の統制](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance)
+
+---
+
+<!-- _class: small -->
+
+# 組織の知識：Microsoft IQ（1枚だけ）
+
+> "Every organization has access to the same frontier models" — 差がつくのはモデルの外側、**会社自身の知恵**
+
+| IQ | 渡すもの | 今回の例 |
+|---|---|---|
+| **Work IQ** | メール・会議・チャット・文書＝人の働き方 | Retrieve・長時間タスク 🟢 GA、Memory 🟡 |
+| **Fabric IQ** | 業務データと意味（指標・関係・ルール） | Copilot から Power BI モデル 🟢 GA |
+| **Foundry IQ** | 規程・技術文書などの非構造化知識 | Knowledge graphs 🟡、Serverless 🔵 12月 GA 予定 |
+| **Web IQ** | Web・ニュース・天気など外の情報 | 全 Azure 顧客に提供 🟢 |
+
+- **Business plugins**：業務ごとの知識・スキル・ツールをまとめ、どのエージェントにも引き継ぐ
+- 「エージェントを作るたびに会社の事情を説明し直さない」ための層
+
+📎 原文: [Introducing the new Microsoft IQ](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/)
+
+---
+
+<!-- _class: lead -->
+
+# 3. 管理する
+
+Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・GSA
+
+---
+
+<!-- _class: small -->
+
+# Agent 365：エージェントの台帳と管制塔
+
+- 2026年5月の開始以来、**登録エージェント 5,000万超**
+- **Microsoft 以外のエージェントも台帳へ**：Salesforce・Amazon・Google・Databricks・Snowflake・Anthropic・OpenAI など。接続すると **Entra Agent ID が自動で付く**（🟡 順次展開、12月に完了予定）
+
+| 機能 | 段階 |
+|---|---|
+| ツール台帳（どのエージェントが何の MCP・コネクタを使うか） | 🟢 GA |
+| プラグイン・スキルの統制 | 🟢 GA |
+| ローカル／シャドーエージェントの発見と統制 | 🟡 プレビュー |
+| 動的なエージェントリスク | 🟡 プレビュー |
+| マルチテナント管理 | 🟡 公開プレビュー |
+| Business Analytics（費用・成果） | 🟡 Frontier で展開開始 |
+| Action center（持ち主不在・休眠エージェント） | 🔵 12月にプレビュー |
+
+📎 原文: [What's new in Microsoft Agent 365: Ignite 2026](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)
+
+---
+
+# 手元の Claude Code も「管理対象」になる
+
+- Defender と Global Secure Access（GSA）が **60種類以上のローカル AI エージェント**を発見（Claude Code、GitHub Copilot CLI、Codex など）
+- 見つけたエージェントに **Entra Agent ID を自動付与** 🟡 プレビュー
+- 条件付きアクセスで「**本人**」と「**本人の代わりに動くエージェント**」を区別 🟡 プレビュー
+
+> "Conditional Access can now distinguish between people and local agents acting on their behalf, so separate policies can, for example, block a high-risk agent while the employee keeps working."
+> （危険なエージェントだけ止めて、社員本人は仕事を続けられる）
+
+- エージェント ID のライフサイクル管理 🟢 GA（既定で **60日使われないと無効化**）
+
+📎 原文: [Entra at Ignite 2026](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456) ／ [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)
+
+---
+
+<!-- _class: small -->
+
+# ⚠️ 落とし穴：「ID がある」≠「本人の権限から独立」
+
+| 仕組み | やっていること | やっていないこと |
+|---|---|---|
+| **発見して Agent ID を付与** | 台帳でエージェントを識別する | トークンの持ち主を変えること |
+| **GSA の通信元の判別** | 端末のクライアント情報で「エージェント由来の通信」を分け、書き込みだけ止める等 | 本人のトークンを Agent ID 名義へ変換すること |
+| **ローカルエージェントの認証** 🟡 | 本人がブラウザーでサインイン（認可コード＋PKCE） | 本人とは別の権限で動くこと（**委任アクセス**） |
+
+- Claude Code が本人の Azure CLI のログインをそのまま使えば、**権限の主体は本人のまま**（と私は読んでいます。公開資料で自動切替は確認できず）
+- 「識別」「通信の制御」「権限の主体」を**分けて**考える
+
+📎 原文: [ローカルエージェントの認証](https://learn.microsoft.com/en-us/entra/agent-id/authenticate-local-agent) ／ [GSA 通信元の分類](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#configure-source-traffic-type-filtering) ／ [Agent ID と条件付きアクセス](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id)
+
+---
+
+<!-- _class: small -->
+
+# データと実行を守る：4製品の分担
+
+| 製品 | 守るもの | 段階 |
+|---|---|---|
+| **Purview** | 機密情報をエージェントが処理・送信する前に検出・ブロック（Claude Code・Copilot CLI 等も対象） | 🟡 プレビュー |
+| **Defender** | ローカルエージェントの処理ループを検査し、悪意ある指示をブロック（Windows） | 🟢 GA |
+| **Intune ＋ MXC** | エージェントが触れるファイル・ネットワークの境界を **エージェントの外側で**強制 | Intune の統制 🟡 ／ MXC 🟢（10月から GA） |
+| **Global Secure Access** | エージェントの通信の可視化、**MCP Firewall** | 🟡 プレビュー |
+
+> "Those boundaries are enforced outside the agent's control, so the agent cannot grant itself more access."
+> （境界はエージェントの手の届かない所で強制されるので、自分で権限を広げられない）
+
+📎 原文: [Agent 365（Security の章）](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) ／ [Windows at Ignite](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/)
+
+---
+
+<!-- _class: lead -->
+
+# 4. 動かす場所
+
+Windows Hybrid Intelligence ／ Windows 365 for Agents
+
+---
+
+<!-- _class: small -->
+
+# Windows Hybrid Intelligence：AI もハイブリッドに
+
+> "Hybrid Intelligence on Windows brings together a secure agent platform and intelligent model routing"
+> （安全なエージェント実行基盤と、賢いモデルの振り分けを組み合わせる）
+
+| 使い方 | 中身 | 段階 |
+|---|---|---|
+| GitHub Copilot（アプリ・CLI・VS Code） | **Copilot Fusion** がローカルとクラウドのモデルを振り分け | 🟡 プレビュー |
+| Copilot+ PC の Copilot | 開いているファイル等の文脈、ファイル整理などのローカル操作、PC 診断 | 🔵 近日提供予定 |
+| Windows administrator protection | 管理者権限は必要な時だけ Windows Hello で | 🟢 GA |
+
+- 注意：ローカルのコーディングモデルは **NVIDIA GPU＋大容量メモリ（MAI Code 1.1 Flash は 96GB）** が前提（11/18 確認）
+- 「ローカルモデルが入っている」＝「データが端末から出ない」ではない（振り分けでクラウドも使う）
+
+📎 原文: [Windows at Ignite](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) ／ [ローカルとクラウドの協調](https://commandline.microsoft.com/local-models-sandboxed-tools-github-windows/) ／ [導入要件](https://docs.github.com/en/copilot/how-tos/github-copilot-app/add-llm-models#prerequisites)
+
+---
+
+<!-- _class: small -->
+
+# Windows 365 for Agents：エージェントに PC を1台
+
+- API のない業務アプリも、**管理されたクラウド PC 上でエージェントが画面を操作**
+- 本体は今年（"earlier this year"）すでに 🟢 GA。今回は **Copilot Credits の対象**に（AI の費用とまとめて管理）
+
+| 追加された点 | 段階 |
+|---|---|
+| エージェントの ID でオンプレミスのアプリにアクセス | 🟡 プレビュー |
+| 常時稼働エージェント向けの永続クラウド PC | 🟡 Frontier プライベートプレビュー |
+| Copilot Studio の Microsoft Copilot harness から利用 | 🔵 12月からプレビュー |
+| Foundry から MCP で接続 | 🔵 2027年初めにプレビュー |
+| エージェントのクラウド PC に条件付きアクセス | 🟢 GA |
+
+→ エージェントの「居場所」は **クラウドのホスト・社員の PC・クラウド PC** の3つ
+
+📎 原文: [Windows 365 at Ignite 2026](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006) ／ [Entra at Ignite](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456)
+
+---
+
+# まとめ：Microsoft が描いている世界
+
+1. **エージェントは「社員」になる** — ID・メールボックス・上司・組織図上の位置を持つ
+2. **居場所は3つ** — クラウド（Foundry・Functions・Runtime）、社員の PC（Windows）、クラウド PC（W365 for Agents）
+3. **管理は1か所に集める** — Agent 365 の台帳に、Microsoft 以外・手元の Claude Code まで載る
+4. **守りはエージェントの外側で** — egress・MXC・GSA・DLP。「AI にお願いする」ではなく「仕組みで縛る」
+
+> **作ることより「どこで動かし、誰として管理するか」を決めることが、私たちの仕事になる。**
+
+ハイブリッドクラウド研究会らしく言えば：**AI もハイブリッドになった**
+
+---
+
+# 明日からできること
+
+- **自社のエージェントを数える**：Agent 365 / M365 管理センターに何が載っているか
+- **手元の AI を見つける**：社員の PC で Claude Code・Copilot CLI が動いていないか
+- **「本人の権限で動いている AI」を前提に**、データ保護と書き込み操作の制御を考える
+- **発表を読むときは段階を見る**：GA / プレビュー / 予定、そしてテナントへの展開状況
+- 詳しい総覧：[Ignite 2026 総まとめ（note・胡田）](https://note.com/ebibibi/n/n9ca73fe82cdd)
+
+---
+
+<!-- _class: small -->
+
+# 📎 原文リンク集
+
+- 全体：[Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/) ／ [Copilot at Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)
+- 作る：[Foundry Agent Service](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Hosted agents](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/) ／ [Functions hosted skills](https://learn.microsoft.com/en-us/azure/azure-functions/functions-hosted-skills) ／ [Copilot SDK](https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/)
+- 社内アプリ：[Copilot Managed Runtime GA](https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846) ／ [Copilot Code](https://learn.microsoft.com/en-us/copilot/code/overview) ／ [Runtime の統制](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance)
+- 知識：[Microsoft IQ](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/)
+- 管理：[Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) ／ [Entra](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456) ／ [ローカルエージェント認証](https://learn.microsoft.com/en-us/entra/agent-id/authenticate-local-agent) ／ [Agent ID と条件付きアクセス](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) ／ [Security](https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/)
+- 動かす場所：[Windows](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) ／ [ローカルとクラウドの協調](https://commandline.microsoft.com/local-models-sandboxed-tools-github-windows/) ／ [Windows 365](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006)
+
+**未確認**：Copilot SDK 2.0 の GA 表記、Copilot Studio 側 harness の GA 表記、BYO-AKS と Copilot Code GA の 12/11 時点の状況 → 当日朝に再確認
+
+---
+
+<!-- _class: lead -->
+
+# ありがとうございました
+
+Q&A（5分）
+
+胡田 昌彦｜HCCJP 第80回
