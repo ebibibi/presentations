@@ -4,9 +4,9 @@
 
 - **日時**: 2026年12月11日（金）14:00-15:30
 - **形式**: オンライン（YouTube Live）
-- **テーマ**: Microsoft Ignite 2026 振り返り — 基盤とAI、2人の注目ポイント
-- **Connpass**: TBD
-- **YouTube Live**: TBD
+- **テーマ**: Microsoft Ignite 2026 振り返り — 基盤とAI、私たちの注目ポイント
+- **Connpass**: https://hybridcloud.connpass.com/event/415017/
+- **YouTube Live**: https://www.youtube.com/watch?v=zZk_JwX-kWo
 
 ## 概要
 
@@ -52,7 +52,7 @@ Azure Local、Azure Arc、Windows Server、Azure SRE Agent など、AI以外の�
 
 ## 視聴方法
 
-- **YouTube Live**: TBD
+- **YouTube Live**: https://www.youtube.com/watch?v=zZk_JwX-kWo
 - チャンネル登録をお願いします！
 
 ## 主催
