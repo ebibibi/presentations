@@ -173,18 +173,18 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 | こういうとき | 第一候補 | 段階 |
 |---|---|---|
-| コードを書かずに業務部門が作る | **Copilot Studio** | 🟢 既存（新機能は個別に確認） |
+| コードを書かずに業務部門が作る | **Copilot Studio** | 🟢 harness・アプリ作成は GA（順次展開） |
 | 会話するエージェントを設定中心で作る | **Foundry Prompt agent** | 🟡 harness はプレビュー |
 | 会話するエージェントを自分のコードで作る | **Foundry Hosted agent** | 🟢 GA |
 | イベントで動く処理の中に AI を入れる | **Functions Hosted Skills** | 🟡 プレビュー |
-| 自社アプリに harness を組み込む | **Microsoft Copilot SDK** | 発表（GA かは原文で未確認） |
+| 自社アプリに harness を組み込む | **Microsoft Copilot SDK 2.0** | 🟢 GA |
 | **管理する**（どれで作っても） | **Agent 365** | 機能ごとに異なる |
 
 - 「チャットは Foundry、処理の中は Functions。これで2択」は**大筋は正しい**
 - ただし ①ノーコードの道がある ②Agent 365 は**作る場所ではなく管理する場所** ③プレビューが多い
 - 言い換えると：**実行基盤と管理を自作する時代が終わった**
 
-📎 原文: [Foundry](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Copilot SDK](https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/) ／ [Hosted skills](https://learn.microsoft.com/en-us/azure/azure-functions/functions-hosted-skills)
+📎 原文: [Foundry](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Copilot SDK 2.0（Book of News の GitHub 節で GA）](https://news.microsoft.com/events/ignite/2026/book-of-news/) ／ [Copilot Studio の harness・アプリ作成 GA](https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/11/17/microsoft-ignite-2026-introducing-dynamics-365-in-copilot/) ／ [Hosted skills](https://learn.microsoft.com/en-us/azure/azure-functions/functions-hosted-skills)
 
 ---
 
@@ -399,7 +399,9 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 - 管理：[Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) ／ [Entra](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456) ／ [ローカルエージェント認証](https://learn.microsoft.com/en-us/entra/agent-id/authenticate-local-agent) ／ [Agent ID と条件付きアクセス](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) ／ [Security](https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/)
 - 動かす場所：[Windows](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) ／ [ローカルとクラウドの協調](https://commandline.microsoft.com/local-models-sandboxed-tools-github-windows/) ／ [Windows 365](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006)
 
-**未確認**：Copilot SDK 2.0 の GA 表記、Copilot Studio 側 harness の GA 表記、BYO-AKS と Copilot Code GA の 12/11 時点の状況 → 当日朝に再確認
+**当日朝に再確認**：BYO-AKS（12月上旬プレビュー予定）と Copilot Code GA（12月予定）の 12/11 時点の状況
+
+補足：Copilot SDK 2.0 は Book of News、Copilot Studio の harness・アプリ作成は Dynamics 365 の Ignite ブログで GA と明記（2026-12-04 確認）
 
 ---
 
