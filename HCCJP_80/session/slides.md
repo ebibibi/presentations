@@ -97,20 +97,26 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 ---
 
-# Foundry：エージェントの入口は2つ
+<!-- _class: small -->
 
-| | **Prompt agent**（Copilot harness） | **Hosted agent** |
+# Foundry：エージェントの作り方は2種類
+
+| | **Prompt agent** | **Hosted agent** |
 |---|---|---|
-| 書くもの | 知識・スキル・ツールの設定 | 自分のコード（Agent Framework、LangGraph など） |
-| 処理ループ | **Microsoft が動かす** | 自分のコードを Foundry が動かす |
-| 段階 | 🟡 プレビュー（harness） | 🟢 GA（実行基盤） |
+| 作るもの | 設定だけ（モデル・指示・ツール・スキル） | 自分のコード（Agent Framework、LangGraph など）をコンテナに |
+| 処理ループを回すのは | **Foundry（Microsoft）** | **自分のコード**（実行基盤は Foundry） |
+| モデル | Foundry にデプロイしたモデル | 同じプロジェクトのモデルを呼ぶのが基本 |
+
+**新しいのは Prompt agent の「Copilot harness」** 🟡 プレビュー（作成時に選ぶオプション）
+- 選ぶと、ファイル操作・シェル・Web 取得・サブエージェントと作業環境が付く（Claude Code 型）
 
 > "Microsoft runs the agent loop and sandbox; you bring the knowledge, reusable skills, and connected tools"
-> （処理ループとサンドボックスは Microsoft が動かす。あなたは知識・スキル・ツールを持ってくる）
+> （harness では、処理ループとサンドボックスは Microsoft が動かす。あなたは知識・スキル・ツールを持ってくる）
 
-- 音声エージェント 🟢 GA、Computer use／ブラウザー自動化 🟢 GA
+- **音声エージェント** 🟢 GA：話しかければ会話。電話の着信・発信も（Teams Phone・Twilio）
+- **Computer use**（画面を見て操作）／**ブラウザー自動化** 🟢 GA
 
-📎 原文: [What's new in Foundry Agent Service at Ignite 2026](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/)
+📎 原文: [What's new in Foundry Agent Service at Ignite 2026](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Prompt agents](https://learn.microsoft.com/azure/foundry/agents/concepts/prompt-agents) ／ [音声エージェントの電話](https://learn.microsoft.com/azure/foundry/agents/how-to/voice-agent-telephony-channels)
 
 ---
 
@@ -120,34 +126,42 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 | 機能 | 段階 | ひとことで |
 |---|---|---|
-| サブネット IP の共有 | 🟢 GA | /24 で約250 → **約60,000 セッション**（計画値） |
-| 送信先の制御（egress） | 🟢 GA | 「このホスト以外に出さない」をエージェントの**外側**で強制 |
+| IP の共有 | 🟢 GA | 自社 VNet の専用サブネットで動き IP は共有。/24 で**約6万セッション** |
+| 送信先の制御 | 🟢 GA | 「このホスト以外に出さない」をエージェントの**外側**で強制 |
 | 長時間ジョブの再開 | 🟢 GA | クラッシュ・再デプロイ後も続きから。アイドル最大4時間 |
-| メモリスナップショット | 🟡 プレビュー | コールドスタート短縮 |
+| スナップショット | 🟡 プレビュー | コールドスタート短縮 |
 | 社内 CA の信頼 | 🟡 プレビュー | 社内証明書の API・MCP サーバーへ安全に接続 |
-| Azure Policy で egress を統制 | 🟡 プレビュー | サブスクリプション単位で設定を強制 |
-| **自社 AKS で動かす（BYO-AKS）** | 🔵 12月上旬に公開プレビュー予定 | 開発体験は Foundry のまま、実行は自社クラスター |
+| Policy で送信統制 | 🟡 プレビュー | サブスクリプション単位で設定を強制 |
+| **自社 AKS で実行** | 🔵 12月上旬予定 | 開発体験は Foundry のまま、実行は自社クラスター |
 
 > "A tool list isn't a network boundary."（ツール一覧はネットワーク境界ではない）
 
-📎 原文: [Hosted agents in Foundry Agent Service at Ignite 2026](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/)
+📎 原文: [Hosted agents in Foundry Agent Service at Ignite 2026](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/) ／ [ネットワークの仕組み](https://learn.microsoft.com/azure/foundry/agents/concepts/agents-networking-deep-dive)
 
 ---
 
+<!-- _class: small -->
+
 # エージェントを「同僚」にする
 
-- 対応する Hosted agent は **Entra Agent ID・メールアドレス・Teams の在席表示・組織図上の位置**を持つ
-- **Microsoft 365 Resources for Agents**：専用のメールボックス・予定表・OneDrive
-- Copilot の **Autopilot**（常時動く個人用エージェント）も同じ考え方 🟡 Frontier で展開開始
+- Hosted agent を **Agent 365 の Autopilot** として公開すると、Entra Agent ID に加えて **エージェント用のユーザー** を持つ（Prompt agent は対象外）
+- 持てるもの：**メールアドレス・メールボックス・予定表・OneDrive・Teams 上の存在・組織図上の上司**
+  - Teams で検索・チャット・@メンション・会議に呼べる＝「同僚として Teams にいる」
+- 用意するのは **Microsoft 365 Resources for Agents** 🟡 Frontier 向けプレビュー
 
-> "Supported hosted agents get their own Entra Agent ID, email address, Microsoft Teams presence, and place in the org chart"
+| 費用（Copilot Credits） | |
+|---|---|
+| アカウント・メールボックス・OneDrive の維持 | **1エージェント月100クレジット** |
+| メール送受信・保存・モデル・ツール | 使った分 |
+
+- **ユーザーライセンス（E3/E5）を割り当てる方式ではない**。前提はテナントに M365 Copilot か E7 が1本以上
 
 > "Each Autopilot has its own Microsoft Entra Agent ID and a named manager."
 > （Autopilot はそれぞれ自分の Agent ID と、名前の付いた上司を持つ）
 
 → 「ツール」ではなく「**上司がいる社員**」として扱う設計
 
-📎 原文: [Foundry Agent Service](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Copilot at Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)
+📎 原文: [Foundry Agent Service](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Agent 365 と Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-365-integration) ／ [M365 Resources for Agents](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents)
 
 ---
 
@@ -173,8 +187,8 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 | こういうとき | 第一候補 | 段階 |
 |---|---|---|
-| コードを書かずに業務部門が作る | **Copilot Studio** | 🟢 harness・アプリ作成は GA（順次展開） |
-| 会話するエージェントを設定中心で作る | **Foundry Prompt agent** | 🟡 harness はプレビュー |
+| コードを書かずに業務部門が作る | **Copilot Studio** | 🟢 GA（順次展開） |
+| 会話するエージェントを設定中心で作る | **Foundry Prompt agent** | 🟢 GA（harness は 🟡） |
 | 会話するエージェントを自分のコードで作る | **Foundry Hosted agent** | 🟢 GA |
 | イベントで動く処理の中に AI を入れる | **Functions Hosted Skills** | 🟡 プレビュー |
 | 自社アプリに harness を組み込む | **Microsoft Copilot SDK 2.0** | 🟢 GA |
@@ -214,6 +228,29 @@ Copilot Code で作り、Copilot Managed Runtime で統制下に置く
 - 統制があっても**アプリの中身の正しさの確認は別**
 
 📎 原文: [Runtime GA](https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846) ／ [Copilot Code（Learn）](https://learn.microsoft.com/en-us/copilot/code/overview) ／ [既定の統制](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance)
+
+---
+
+<!-- _class: small -->
+
+# Managed Runtime：管理者が決める5つ
+
+| | 決めること | 主な設定 |
+|---|---|---|
+| **① 作る** | 誰にどの入口を許す？ | Cowork・Studio・Copilot Code・CLI/SDK |
+| **② 置く** | どの環境で作る？ | **環境ルーティング**（最初から有効）で作成者ごとの環境へ |
+| **③ つなぐ** | 何を読み書きさせる？ | 環境グループのコネクタ・MCP 許可リスト |
+| **④ 使う** | 誰に共有？費用は？ | 共有範囲・ゲスト可否／Premium か Copilot Credits |
+| **⑤ 維持する** | 誰が保守し、どう止める？ | アプリ台帳・監査・異動や退職時の引き継ぎ |
+
+- 作るだけなら Premium 不要。**お金がかかるのは「使う」側**
+- 利用者は `managedapps.cloud.microsoft` から。管理は **M365 管理センター ＞ アプリ**
+
+<!--
+枠組み（作る・置く・つなぐ・使う・維持する）は松尾さんの図を参考にした。
+-->
+
+📎 原文: [Day 0 の統制](https://learn.microsoft.com/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/day-zero) ／ [環境ルーティング](https://learn.microsoft.com/power-platform/admin/default-environment-routing-copilot-managed-runtime) ／ [セキュリティと統制](https://learn.microsoft.com/microsoft-365/copilot-managed-runtime/managed-runtime-security-governance)
 
 ---
 
