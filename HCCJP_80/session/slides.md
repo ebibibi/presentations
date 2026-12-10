@@ -287,9 +287,7 @@ Copilot Code で作り、Copilot Managed Runtime で統制下に置く
 
 > "Microsoft Copilot Managed Runtime is generally available and beginning to roll out to tenants."
 
-- **作る場所と動かす場所を分けた**のがミソ。Cowork・Studio・GitHub Copilot・他社ツールで作っても同じ基盤へ
-- 統制があっても**アプリの中身の正しさの確認は別**
-- （別件）Copilot Studio の**エージェント**をローカルで作り CLI で発行、も同時発表 🟡
+- **作る場所と動かす場所を分けた**のがミソ。Cowork・Studio・GitHub Copilot・さらに、Claude Codeなど他社ツールで作っても同じ基盤へ展開可能
 
 📎 原文: [Runtime GA](https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846) ／ [Copilot Code（Learn）](https://learn.microsoft.com/en-us/copilot/code/overview) ／ [既定の統制](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance)
 
@@ -304,10 +302,11 @@ Copilot Code で作り、Copilot Managed Runtime で統制下に置く
 | **① 作る** | 誰にどの入口を許す？ | Cowork・Studio・Copilot Code・CLI/SDK |
 | **② 置く** | どの環境で作る？ | **環境ルーティング**（最初から有効）で作成者ごとの環境へ |
 | **③ つなぐ** | 何を読み書きさせる？ | 環境グループのコネクタ・MCP 許可リスト |
-| **④ 使う** | 誰に共有？費用は？ | 共有範囲・ゲスト可否／Premium か Copilot Credits |
+| **④ 使う** | 誰に共有？費用は？ | 共有範囲・ゲスト可否／費用の払い方（↓） |
 | **⑤ 維持する** | 誰が保守し、どう止める？ | アプリ台帳・監査・異動や退職時の引き継ぎ |
 
-- 作るだけなら Premium 不要。**お金がかかるのは「使う」側**
+- 裏側は **Power Platform**（環境・コネクタ・DLP）。だから費用も **Power Apps** のライセンス
+- 使う人ごと：**Power Apps Premium（定額 $20/人）か Copilot Credits（起動＋API 1回 0.1）**。作るだけなら不要
 - 利用者は `managedapps.cloud.microsoft` から。管理は **M365 管理センター ＞ アプリ**
 
 <!--
