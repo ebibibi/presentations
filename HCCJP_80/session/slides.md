@@ -231,15 +231,15 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 | コードを書かずに業務部門が作る | **Copilot Studio** | 🟢 GA（順次展開） |
 | 会話するエージェントを設定中心で作る | **Foundry Prompt agent** | 🟢 GA（harness は 🟡） |
 | 会話するエージェントを自分のコードで作る | **Foundry Hosted agent** | 🟢 GA |
+| それを**同僚**として Teams・メールで働かせる | Hosted agent を **Autopilot** で公開 | 🟡 Frontier |
 | イベントで動く処理の中に AI を入れる | **Functions Hosted Skills** | 🟡 プレビュー |
 | 自社アプリに harness を組み込む | **Microsoft Copilot SDK 2.0** | 🟢 GA |
+| API の無いアプリを**画面操作**させる | **Windows 365 for Agents** | 🟢 GA |
 | **管理する**（どれで作っても） | **Agent 365** | 機能ごとに異なる |
 
-- 「チャットは Foundry、処理の中は Functions。これで2択」は**大筋は正しい**
-- ただし ①ノーコードの道がある ②Agent 365 は**作る場所ではなく管理する場所** ③プレビューが多い
-- 言い換えると：**実行基盤と管理を自作する時代が終わった**
+- 「チャットは Foundry、処理は Functions」は大筋正しい。つまり **実行基盤と管理を自作する時代が終わった**
 
-📎 原文: [Foundry](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Copilot SDK 2.0（Book of News の GitHub 節で GA）](https://news.microsoft.com/events/ignite/2026/book-of-news/) ／ [Copilot Studio の harness・アプリ作成 GA](https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/11/17/microsoft-ignite-2026-introducing-dynamics-365-in-copilot/) ／ [Hosted skills](https://learn.microsoft.com/en-us/azure/azure-functions/functions-hosted-skills)
+📎 原文: [Foundry](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Copilot SDK 2.0](https://news.microsoft.com/events/ignite/2026/book-of-news/) ／ [Copilot Studio](https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/11/17/microsoft-ignite-2026-introducing-dynamics-365-in-copilot/) ／ [Hosted skills](https://learn.microsoft.com/en-us/azure/azure-functions/functions-hosted-skills)
 
 ---
 
