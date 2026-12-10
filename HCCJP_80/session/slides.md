@@ -142,6 +142,8 @@ FlowAsk・YouTube チャット、どちらからでもどうぞ
 
 <!-- 【14:40〜14:45】14:45 に胡田パートへ切り替える。 -->
 
+<!-- flowask:qa -->
+
 ---
 
 <!-- _class: lead -->
@@ -680,6 +682,8 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 FlowAsk・YouTube チャット、どちらからでもどうぞ
 
 <!-- 【15:20〜15:25】 -->
+
+<!-- flowask:qa -->
 
 ---
 
