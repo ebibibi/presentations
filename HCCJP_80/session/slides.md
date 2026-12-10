@@ -224,11 +224,34 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 <!-- _class: small -->
 
-# 作り方の地図（胡田の整理）
+# Copilot SDK 2.0：Copilot の「処理ループ」を自分のアプリに
+
+- 旧名 **GitHub Copilot SDK**。Ignite で **Microsoft Copilot SDK 2.0** に改名 🟢 GA
+- Microsoft 製品を動かす **Copilot harness（エージェントの処理ループ）** を自分のコードから直接使える
+- 6言語（TS・Python・Go・.NET・Java・Rust）。ランタイムは Rust 化でメモリ約1/10
+
+| | Foundry Hosted agent | Copilot SDK 2.0 |
+|---|---|---|
+| 動く場所 | Microsoft が用意する実行環境 | **自分のアプリのプロセスの中** |
+| 誰として | エージェントの ID（Agent ID） | **セッションを頼んだユーザー本人** |
+| ツール | Foundry のツール・MCP | **開発者が登録したものだけ**（空から始められる） |
+| 向いている | 社内エージェントを任せて運用 | **自社製品・SaaS に AI を組み込む** |
+
+- ⚠️ 既定はアプリと同じプロセス＝**サンドボックスではない**（隔離は子プロセスか Foundry 等へ）
+
+> "It gives you direct, programmatic access to the Microsoft Copilot harness powering products across our entire portfolio"
+
+📎 原文: [Microsoft Copilot SDK 2.0](https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/) ／ [Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/)
+
+---
+
+<!-- _class: small -->
+
+# いつどれを使う？（胡田の整理）
 
 | こういうとき | 第一候補 | 段階 |
 |---|---|---|
-| コードを書かずに業務部門が作る | **Copilot Studio** | 🟢 GA（順次展開） |
+| コードを書かずに業務部門が作る(※Azure使えない人) | **Copilot Studio** | 🟢 GA（順次展開） |
 | 会話するエージェントを設定中心で作る | **Foundry Prompt agent** | 🟢 GA（harness は 🟡） |
 | 会話するエージェントを自分のコードで作る | **Foundry Hosted agent** | 🟢 GA |
 | それを**同僚**として Teams・メールで働かせる | Hosted agent を **Autopilot** で公開 | 🟡 Frontier |
