@@ -79,8 +79,8 @@ HCCJP 第80回勉強会｜2026年12月11日
 |---|---|---|
 | Copilot | "The future of work is people and agent collaboration." | 人とエージェントが一緒に働く |
 | Agent 365 | "the observability platform for AI" | AI 全体を見渡す管理基盤 |
-| Security | "**Agents are the new insiders.**" | エージェントは新しい「内部の人」。ミスも乗っ取りもある |
 | Windows | "we're building Windows to be the OS for hybrid intelligence" | Windows はローカルとクラウドの AI をつなぐ OS へ |
+| Security | "**Agents are the new insiders.**" | エージェントは新しい「内部の人」。ミスも乗っ取りもある |
 
 → 「便利な AI」と「統制される社員としての AI」が**同じ発表の中でセット**になっている
 
@@ -121,12 +121,12 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 <!-- _class: small -->
 
-# Hosted agent が「本番で使える」側へ
+# Hosted agent が「本番で使える」
 
 | 機能 | 段階 | ひとことで |
 |---|---|---|
 | IP の共有 | 🟢 GA | 自社 VNet の専用サブネットで動き IP は共有。/24 で**約6万セッション** |
-| 送信先の制御 | 🟢 GA | 「このホスト以外に出さない」をエージェントの**外側**で強制 |
+| 送信先の制御 | 🟢 GA | 「このホスト以外にアクセスさせない」をエージェントの**外側**で強制 |
 | 長時間ジョブの再開 | 🟢 GA | クラッシュ・再デプロイ後も続きから。アイドル最大4時間 |
 | スナップショット | 🟡 プレビュー | コールドスタート短縮 |
 | 社内 CA の信頼 | 🟡 プレビュー | 社内証明書の API・MCP サーバーへ安全に接続 |
@@ -285,7 +285,7 @@ Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・GSA
 
 # Agent 365：エージェントの台帳と管制塔
 
-- 2026年5月の開始以来、**登録エージェント 5,000万超**
+- **動かす場所ではなく管理の仕組み**（M365 管理センター・Entra・Defender・Purview）。登録 **5,000万超**
 - **Microsoft 以外のエージェントも台帳へ**：Salesforce・Amazon・Google・Databricks・Snowflake・Anthropic・OpenAI など。接続すると **Entra Agent ID が自動で付く**（🟡 順次展開、12月に完了予定）
 
 | 機能 | 段階 |
@@ -385,6 +385,7 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 # Windows 365 for Agents：エージェントに PC を1台
 
 - API のない業務アプリも、**管理されたクラウド PC 上でエージェントが画面を操作**
+- サインインは**専用の agent user**。パスワード無しで、**本人ではなく agent user の権限**で動く
 - 本体は今年（"earlier this year"）すでに 🟢 GA。今回は **Copilot Credits の対象**に（AI の費用とまとめて管理）
 
 | 追加された点 | 段階 |
@@ -392,7 +393,7 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 | エージェントの ID でオンプレミスのアプリにアクセス | 🟡 プレビュー |
 | 常時稼働エージェント向けの永続クラウド PC | 🟡 Frontier プライベートプレビュー |
 | Copilot Studio の Microsoft Copilot harness から利用 | 🔵 12月からプレビュー |
-| Foundry のエージェントから直接呼べる統合（※MCP サーバー自体は Agent 365 経由で提供済み） | 🔵 2027年初めにプレビュー |
+| Foundry エージェントとの直接統合（MCP 自体は提供済み） | 🔵 2027年初めにプレビュー |
 | エージェントのクラウド PC に条件付きアクセス | 🟢 GA |
 
 → エージェントの「居場所」は **クラウドのホスト・社員の PC・クラウド PC** の3つ
