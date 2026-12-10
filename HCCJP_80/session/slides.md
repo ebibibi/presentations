@@ -141,6 +141,26 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 <!-- _class: small -->
 
+# 「Autopilot」とは：自分のアカウントを持つエージェント
+
+- ⚠️ **Windows Autopilot（PC の初期設定）とは別物**。Foundry／Agent 365 での**エージェントの種類の名前**
+- 決め手は自律性ではなく **ID**：**エージェント用のユーザー（agent user）を持つかどうか**だけで決まる
+
+| 種類 | ID | M365 の操作（メール・Teams など） |
+|---|---|---|
+| アシスタント型 | Agent ID ＋ **サインインした本人** | 本人の代わりに、**本人の権限**で |
+| 裏方型（バックグラウンド） | Agent ID だけ | **できない**（アプリ権限で Azure 等は操作可） |
+| **Autopilot（同僚型）** | Agent ID ＋ **agent user** | **自分として**、自分の権限で |
+
+- なぜ要る？ ①**人がいない**（イベントで起動）と代わりを務める相手がいない ②**グループチャット**では誰の権限で動くか決められない
+- 作るのは**雛形（ブループリント）**。管理者が承認 → 各チームが Teams から「**雇う**」。雇うごとに ID と権限は別々、雛形を止めれば全部止まる
+
+📎 原文: [What is an autopilot in Microsoft Foundry?](https://learn.microsoft.com/azure/foundry/agents/concepts/autopilot-overview)
+
+---
+
+<!-- _class: small -->
+
 # エージェントを「同僚」にする
 
 - Hosted agent を **Agent 365 の Autopilot** として公開すると、Entra Agent ID に加えて **エージェント用のユーザー** を持つ（Prompt agent は対象外）
