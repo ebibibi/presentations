@@ -434,10 +434,10 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 
 **タスクごとに、端末のモデルとクラウドのモデルを自動で使い分ける**
 
-| どこで | 何が変わる | 段階 |
-|---|---|---|
-| GitHub Copilot（アプリ・CLI・VS Code） | **Copilot Fusion** が端末のモデルにも振り分け | 🟡 プレビュー |
-| Copilot+ PC（AI 向け PC）の Copilot | 開いたファイルの文脈・操作・PC 診断 | 🔵 予定 |
+| どこで | 今まで | これから | 段階 |
+|---|---|---|---|
+| GitHub Copilot（アプリ・CLI・VS Code） | 全部クラウドのモデルで処理 | 軽い作業は手元のモデルで処理。**Copilot Fusion** が自動で振り分け（手元の分はクレジット消費なし・オフライン可） | 🟡 プレビュー |
+| Copilot+ PC（AI 向け PC）の Copilot | クラウドで答えるだけ | 開いているファイルを読んで答える／ファイル操作や PC 診断を手元で実行 | 🔵 予定 |
 
 - ⚠️ 端末のモデルは重い：MAI Code 1.1 Flash は **NVIDIA GPU＋メモリ 96GB** が前提
 - ⚠️ 「端末にモデルがある」≠「データが外に出ない」（クラウドにも振り分ける）
