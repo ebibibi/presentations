@@ -30,7 +30,8 @@ HCCJP 第80回勉強会｜2026年12月11日
 
 # 今日の前提
 
-- 対象は **AIエージェント**（Azure Local・Arc・Windows Server・SRE Agent は高添さんパート）
+- 対象は **AIエージェント**
+  - Azure Local・Arc・Windows Server・SRE Agent は高添さんパートで
 - 発表は**提供段階がバラバラ**。各スライドに書きます
   - 🟢 **GA**（正式提供） / 🟡 **プレビュー** / 🔵 **予定**（時期のみ発表）
 - 各スライドの **📎 原文** から、Microsoft の言葉に直接当たれます
@@ -73,6 +74,8 @@ HCCJP 第80回勉強会｜2026年12月11日
 
 ---
 
+<!-- _class: small -->
+
 # Microsoft 自身の言葉で見る世界観
 
 | 領域 | 公式の一文 | 意味 |
@@ -109,11 +112,9 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 **新しいのは Prompt agent の「Copilot harness」** 🟡 プレビュー（作成時に選ぶオプション）
 - 選ぶと、ファイル操作・シェル・Web 取得・サブエージェントと作業環境が付く（Claude Code 型）
 
-> "Microsoft runs the agent loop and sandbox; you bring the knowledge, reusable skills, and connected tools"
-> （harness では、処理ループとサンドボックスは Microsoft が動かす。あなたは知識・スキル・ツールを持ってくる）
+- 処理ループとサンドボックスは Microsoft、知識・スキル・ツールは自分が持ち込む
 
-- **音声エージェント** 🟢 GA：話しかければ会話。電話の着信・発信も（Teams Phone・Twilio）
-- **Computer use**（画面を見て操作）／**ブラウザー自動化** 🟢 GA
+- ほかに 🟢 GA：**音声エージェント**（電話の着信・発信も）／**Computer use**・**ブラウザー自動化**
 
 📎 原文: [What's new in Foundry Agent Service at Ignite 2026](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Prompt agents](https://learn.microsoft.com/azure/foundry/agents/concepts/prompt-agents) ／ [音声エージェントの電話](https://learn.microsoft.com/azure/foundry/agents/how-to/voice-agent-telephony-channels)
 
@@ -165,7 +166,7 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 - Hosted agent を **Agent 365 の Autopilot** として公開すると、Entra Agent ID に加えて **エージェント用のユーザー** を持つ（現時点では Hosted agent のみ）
 - 持てるもの：**メールアドレス・メールボックス・予定表・OneDrive・Teams 上の存在・組織図上の上司**
-  - Teams で検索・チャット・@メンション・会議に呼べる＝「同僚として Teams にいる」
+  - Teams で検索・チャット・@メンション・会議に呼べる
 - これらは **M365 Resources for Agents** として**雇うと自動で作られる** 🟡 Frontier プレビュー
 
 | 費用（Copilot Credits） | |
@@ -174,9 +175,6 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 | メール送受信・保存・モデル・ツール | 使った分 |
 
 - **E3/E5 のようなライセンスではない**。前提：テナントに M365 Copilot か E7、**上司にも M365 Copilot**
-
-> "Each Autopilot has its own Microsoft Entra Agent ID and a named manager."
-> （Autopilot はそれぞれ自分の Agent ID と、名前の付いた上司を持つ）
 
 → 「ツール」ではなく「**上司がいる社員**」として扱う設計
 
@@ -206,15 +204,12 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 ---
 
-# Azure Functions Hosted Skills：ロジックが Markdown になる
+# Functions Hosted Skills：処理を Markdown で書く
 
 - `.agent.md` に **自然文の指示＋トリガー＋ツール** を書く → それが1つの関数になる
 - キュー・タイマー・HTTP・Blob・Event Grid などのイベントで起動
-- 共有する知識は `SKILL.md`。MCP サーバーやサンドボックスでのコード実行も使える
-- マネージド ID・監視・ゼロスケールなど Functions の運用機能がそのまま
+- マネージド ID・監視・ゼロスケールなど Functions の運用機能がそのまま使える
 - 段階：🟡 **プレビュー**。プロジェクトは **Python v2** の関数アプリ
-
-> "In an .agent.md file, you provide natural-language instructions, a trigger configuration, and optional tool bindings."
 
 例：共有メールボックスに苦情が届く → 重要度を分類 → 担当キューへ回す
 
@@ -506,9 +501,10 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 - 管理：[Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) ／ [Entra](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456) ／ [ローカルエージェント認証](https://learn.microsoft.com/en-us/entra/agent-id/authenticate-local-agent) ／ [Agent ID と条件付きアクセス](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) ／ [Security](https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/)
 - 動かす場所：[Windows](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) ／ [ローカルとクラウドの協調](https://commandline.microsoft.com/local-models-sandboxed-tools-github-windows/) ／ [Windows 365](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006)
 
-**当日朝に再確認**：BYO-AKS（12月上旬プレビュー予定）と Copilot Code GA（12月予定）の 12/11 時点の状況
-
+<!--
+当日朝に再確認：BYO-AKS（12月上旬プレビュー予定）と Copilot Code GA（12月予定）の 12/11 時点の状況
 補足：Copilot SDK 2.0 は Book of News、Copilot Studio の harness・アプリ作成は Dynamics 365 の Ignite ブログで GA と明記（2026-12-04 確認）
+-->
 
 ---
 
