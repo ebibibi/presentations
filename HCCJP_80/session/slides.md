@@ -163,17 +163,17 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 # エージェントを「同僚」にする
 
-- Hosted agent を **Agent 365 の Autopilot** として公開すると、Entra Agent ID に加えて **エージェント用のユーザー** を持つ（Prompt agent は対象外）
+- Hosted agent を **Agent 365 の Autopilot** として公開すると、Entra Agent ID に加えて **エージェント用のユーザー** を持つ（現時点では Hosted agent のみ）
 - 持てるもの：**メールアドレス・メールボックス・予定表・OneDrive・Teams 上の存在・組織図上の上司**
   - Teams で検索・チャット・@メンション・会議に呼べる＝「同僚として Teams にいる」
-- 用意するのは **Microsoft 365 Resources for Agents** 🟡 Frontier 向けプレビュー
+- これらは **M365 Resources for Agents** として**雇うと自動で作られる** 🟡 Frontier プレビュー
 
 | 費用（Copilot Credits） | |
 |---|---|
 | アカウント・メールボックス・OneDrive の維持 | **1エージェント月100クレジット** |
 | メール送受信・保存・モデル・ツール | 使った分 |
 
-- **ユーザーライセンス（E3/E5）を割り当てる方式ではない**。前提はテナントに M365 Copilot か E7 が1本以上
+- **E3/E5 のようなライセンスではない**。前提：テナントに M365 Copilot か E7、**上司にも M365 Copilot**
 
 > "Each Autopilot has its own Microsoft Entra Agent ID and a named manager."
 > （Autopilot はそれぞれ自分の Agent ID と、名前の付いた上司を持つ）
