@@ -408,13 +408,13 @@ PC で動く AI エージェントを、会社が **見つけて・名札を付�
 | 製品 | 守ること | 段階 |
 |---|---|---|
 | **Purview**（情報保護） | 機密情報を処理・送信する**前に**検出して止める | 🟡 プレビュー |
-| **Defender**（脅威対策） | 悪意ある指示を実行**前に**止める | 🟢 GA（Windows） |
+| **Defender**（脅威対策） | 悪意ある指示を実行**前に**止める | 🟢 GA（Windows）※ |
 | **Intune**（端末管理） | **MXC** で隔離し、触れるファイル・通信先を**外から**縛る | 🟡（MXC は 🟢） |
 | **GSA**（通信の関所） | 通信の可視化と **MCP Firewall** | 🟡 プレビュー |
 
 - 対象は **Claude Code・GitHub Copilot CLI など手元のエージェント**も含む
-
-> "Those boundaries are enforced outside the agent's control, so the agent cannot grant itself more access."
+- 「何でもできる」ではなく、**層ごとに見えるものと行えることが違う**。だから**重ねて使う**設計
+- ※ Defender は、ブログでは GA、ドキュメントはまだプレビュー表記
 
 📎 原文: [Agent 365（Security の章）](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) ／ [Windows at Ignite](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/)
 
