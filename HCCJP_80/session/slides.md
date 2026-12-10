@@ -329,7 +329,9 @@ Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・GSA
 
 # Agent 365：エージェントの台帳と管制塔
 
-**どこで作ったエージェントも、1つの台帳に載せて管理する**（登録 5,000万超）
+**どこで作ったエージェントも、1つの台帳に載せて管理する**
+
+（2026年5月の提供開始から、世界の企業が **5,000万超のエージェント**を登録済み）
 
 - 入口は **M365 管理センター**。Entra・Defender・Purview と連携
 - **他社製も載る**（Salesforce・Google・OpenAI など）→ **Entra Agent ID** を自動付与 🟡
