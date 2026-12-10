@@ -66,7 +66,7 @@ HCCJP 第80回勉強会｜2026年12月11日
 | ③ **作る・動かす** | エージェントやアプリを作り、実行する | **Foundry**、Copilot Studio、**Functions Hosted Skills**、**Copilot Managed Runtime**、**Windows**、**Windows 365 for Agents** |
 | ④ **管理する** | 台帳・ID・権限・データ保護・費用 | **Agent 365**、**Entra Agent ID**、Purview、Defender、Intune、Global Secure Access |
 
-- 今日は ③ と ④ が中心。② は1枚だけ
+- 今日は ③ と ④ が中心（② は名前の紹介だけ）
 - ポイント：**④ はどの作り方のエージェントにも効く「上の層」**（Microsoft 以外のエージェントも対象）
 
 📎 原文: [Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/) ／ [Microsoft IQ](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/)
@@ -314,26 +314,6 @@ Copilot Code で作り、Copilot Managed Runtime で統制下に置く
 -->
 
 📎 原文: [Day 0 の統制](https://learn.microsoft.com/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/day-zero) ／ [環境ルーティング](https://learn.microsoft.com/power-platform/admin/default-environment-routing-copilot-managed-runtime) ／ [セキュリティと統制](https://learn.microsoft.com/microsoft-365/copilot-managed-runtime/managed-runtime-security-governance)
-
----
-
-<!-- _class: small -->
-
-# 組織の知識：Microsoft IQ（1枚だけ）
-
-> "Every organization has access to the same frontier models" — 差がつくのはモデルの外側、**会社自身の知恵**
-
-| IQ | 渡すもの | 今回の例 |
-|---|---|---|
-| **Work IQ** | メール・会議・チャット・文書＝人の働き方 | Retrieve・長時間タスク 🟢 GA、Memory 🟡 |
-| **Fabric IQ** | 業務データと意味（指標・関係・ルール） | Copilot から Power BI モデル 🟢 GA |
-| **Foundry IQ** | 規程・技術文書などの非構造化知識 | Knowledge graphs 🟡、Serverless 🔵 12月 GA 予定 |
-| **Web IQ** | Web・ニュース・天気など外の情報 | 全 Azure 顧客に提供 🟢 |
-
-- **Business plugins**：業務ごとの知識・スキル・ツールをまとめ、どのエージェントにも引き継ぐ
-- 「エージェントを作るたびに会社の事情を説明し直さない」ための層
-
-📎 原文: [Introducing the new Microsoft IQ](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/)
 
 ---
 
