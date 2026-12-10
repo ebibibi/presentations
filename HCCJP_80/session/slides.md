@@ -329,33 +329,34 @@ Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・GSA
 
 # Agent 365：エージェントの台帳と管制塔
 
-- **動かす場所ではなく管理の仕組み**（M365 管理センター・Entra・Defender・Purview）。登録 **5,000万超**
-- **Microsoft 以外のエージェントも台帳へ**：Salesforce・Amazon・Google・Databricks・Snowflake・Anthropic・OpenAI など。接続すると **Entra Agent ID が自動で付く**（🟡 順次展開、12月に完了予定）
+**どこで作ったエージェントも、1つの台帳に載せて管理する**（登録 5,000万超）
 
-| 機能 | 段階 |
+- 入口は **M365 管理センター**。Entra・Defender・Purview と連携
+- **他社製も載る**（Salesforce・Google・OpenAI など）→ **Entra Agent ID** を自動付与 🟡
+
+| 主な新機能 | 段階 |
 |---|---|
-| ツール台帳（どのエージェントが何の MCP・コネクタを使うか） | 🟢 GA |
+| ツール台帳（どのエージェントがどの MCP を使うか） | 🟢 GA |
 | プラグイン・スキルの統制 | 🟢 GA |
-| ローカル／シャドーエージェントの発見と統制 | 🟡 プレビュー |
-| 動的なエージェントリスク | 🟡 プレビュー |
-| マルチテナント管理 | 🟡 公開プレビュー |
-| Business Analytics（費用・成果） | 🟡 Frontier で展開開始 |
-| Action center（持ち主不在・休眠エージェント） | 🔵 12月にプレビュー |
+| エージェントごとの危険度（動的リスク） | 🟡 プレビュー |
+| 持ち主不在・休眠エージェントの洗い出し | 🔵 12月にプレビュー |
 
 📎 原文: [What's new in Microsoft Agent 365: Ignite 2026](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)
 
 ---
 
+<!-- _class: small -->
+
 # 手元の Claude Code も「管理対象」になる
 
-- Defender と Global Secure Access（GSA）が **60種類以上のローカル AI エージェント**を発見（Claude Code、GitHub Copilot CLI、Codex など）
-- 見つけたエージェントに **Entra Agent ID を自動付与** 🟡 プレビュー
-- 条件付きアクセスで「**本人**」と「**本人の代わりに動くエージェント**」を区別 🟡 プレビュー
+PC で動く AI エージェントを、会社が **見つけて・ID を付けて・止められる**
 
-> "Conditional Access can now distinguish between people and local agents acting on their behalf, so separate policies can, for example, block a high-risk agent while the employee keeps working."
-> （危険なエージェントだけ止めて、社員本人は仕事を続けられる）
-
-- エージェント ID のライフサイクル管理 🟢 GA（既定で **60日使われないと無効化**）
+| | できること | 段階 |
+|---|---|---|
+| 見つける | **60種類以上**を検出（Claude Code、Copilot CLI、Codex…）<br>PC は Defender、通信は GSA（Entra の通信の関所） | 🟢 Defender<br>🟡 GSA |
+| ID | 見つけたエージェントに **Entra Agent ID** を自動付与 | 🟡 プレビュー |
+| 止める | 条件付きアクセスで **本人** と **代わりに動くエージェント** を別扱い<br>→ 危ないエージェントだけ止め、本人は仕事を続ける | 🟡 プレビュー |
+| 片付け | **60日使われない**エージェント ID を自動で無効化 | 🟢 GA |
 
 📎 原文: [Entra at Ignite 2026](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456) ／ [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)
 
@@ -363,16 +364,17 @@ Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・GSA
 
 <!-- _class: small -->
 
-# ⚠️ 落とし穴：「ID がある」≠「本人の権限から独立」
+# ⚠️ 落とし穴：ID が付いても、権限は「本人のまま」
 
-| 仕組み | やっていること | やっていないこと |
+| 仕組み | できること | できないこと |
 |---|---|---|
-| **発見して Agent ID を付与** | 台帳でエージェントを識別する | トークンの持ち主を変えること |
-| **GSA の通信元の判別** | 端末のクライアント情報で「エージェント由来の通信」を分け、書き込みだけ止める等 | 本人のトークンを Agent ID 名義へ変換すること |
-| **ローカルエージェントの認証** 🟡 | 本人がブラウザーでサインイン（認可コード＋PKCE） | 本人とは別の権限で動くこと（**委任アクセス**） |
+| **Agent ID**（台帳の名札） | どのエージェントかを見分ける | 権限の持ち主を変える |
+| **GSA**（通信の関所） | エージェント発の通信だけ止める | 本人の権限を減らす |
+| **ローカルエージェントの認証** 🟡 | 本人のサインインで、本人の代わりに動く | 本人を超える権限で動く |
 
-- Claude Code が本人の Azure CLI のログインをそのまま使えば、**権限の主体は本人のまま**（と私は読んでいます。公開資料で自動切替は確認できず）
-- 「識別」「通信の制御」「権限の主体」を**分けて**考える
+- 本人の代わりに動く間、トークンの主体は**本人**。条件付きアクセスも**本人向けのポリシー**で判定
+- 例：Claude Code が本人の `az login` を使えば、Azure でできることは**本人と同じ**
+- 「見分ける」「通信を止める」「権限を絞る」は**別々に**設計する
 
 📎 原文: [ローカルエージェントの認証](https://learn.microsoft.com/en-us/entra/agent-id/authenticate-local-agent) ／ [GSA 通信元の分類](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#configure-source-traffic-type-filtering) ／ [Agent ID と条件付きアクセス](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id)
 
@@ -382,15 +384,18 @@ Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・GSA
 
 # データと実行を守る：4製品の分担
 
-| 製品 | 守るもの | 段階 |
+**守りはエージェントの外側に置く** — エージェントが自分で権限を広げられない
+
+| 製品 | 守ること | 段階 |
 |---|---|---|
-| **Purview** | 機密情報をエージェントが処理・送信する前に検出・ブロック（Claude Code・Copilot CLI 等も対象） | 🟡 プレビュー |
-| **Defender** | ローカルエージェントの処理ループを検査し、悪意ある指示をブロック（Windows） | 🟢 GA |
-| **Intune ＋ MXC** | エージェントが触れるファイル・ネットワークの境界を **エージェントの外側で**強制 | Intune の統制 🟡 ／ MXC 🟢（10月から GA） |
-| **Global Secure Access** | エージェントの通信の可視化、**MCP Firewall** | 🟡 プレビュー |
+| **Purview**（情報保護） | 機密情報を処理・送信する**前に**検出して止める | 🟡 プレビュー |
+| **Defender**（脅威対策） | 悪意ある指示を実行**前に**止める | 🟢 GA（Windows） |
+| **Intune**（端末管理） | **MXC** で隔離し、触れるファイル・通信先を**外から**縛る | 🟡（MXC は 🟢） |
+| **GSA**（通信の関所） | 通信の可視化と **MCP Firewall** | 🟡 プレビュー |
+
+- 対象は **Claude Code・GitHub Copilot CLI など手元のエージェント**も含む
 
 > "Those boundaries are enforced outside the agent's control, so the agent cannot grant itself more access."
-> （境界はエージェントの手の届かない所で強制されるので、自分で権限を広げられない）
 
 📎 原文: [Agent 365（Security の章）](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) ／ [Windows at Ignite](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/)
 
@@ -406,19 +411,17 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 
 <!-- _class: small -->
 
-# Windows Hybrid Intelligence：AI もハイブリッドに
+# Windows Hybrid Intelligence：AI も「端末＋クラウド」で動く
 
-> "Hybrid Intelligence on Windows brings together a secure agent platform and intelligent model routing"
-> （安全なエージェント実行基盤と、賢いモデルの振り分けを組み合わせる）
+**タスクごとに、端末のモデルとクラウドのモデルを自動で使い分ける**
 
-| 使い方 | 中身 | 段階 |
+| どこで | 何が変わる | 段階 |
 |---|---|---|
-| GitHub Copilot（アプリ・CLI・VS Code） | **Copilot Fusion** がローカルとクラウドのモデルを振り分け | 🟡 プレビュー |
-| Copilot+ PC の Copilot | 開いているファイル等の文脈、ファイル整理などのローカル操作、PC 診断 | 🔵 近日提供予定 |
-| Windows administrator protection | 管理者権限は必要な時だけ Windows Hello で | 🟢 GA |
+| GitHub Copilot（アプリ・CLI・VS Code） | **Copilot Fusion** が端末のモデルにも振り分け | 🟡 プレビュー |
+| Copilot+ PC（AI 向け PC）の Copilot | 開いたファイルの文脈・操作・PC 診断 | 🔵 予定 |
 
-- 注意：ローカルのコーディングモデルは **NVIDIA GPU＋大容量メモリ（MAI Code 1.1 Flash は 96GB）** が前提（11/18 確認）
-- 「ローカルモデルが入っている」＝「データが端末から出ない」ではない（振り分けでクラウドも使う）
+- ⚠️ 端末のモデルは重い：MAI Code 1.1 Flash は **NVIDIA GPU＋メモリ 96GB** が前提
+- ⚠️ 「端末にモデルがある」≠「データが外に出ない」（クラウドにも振り分ける）
 
 📎 原文: [Windows at Ignite](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) ／ [ローカルとクラウドの協調](https://commandline.microsoft.com/local-models-sandboxed-tools-github-windows/) ／ [導入要件](https://docs.github.com/en/copilot/how-tos/github-copilot-app/add-llm-models#prerequisites)
 
@@ -426,46 +429,48 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 
 <!-- _class: small -->
 
-# Windows 365 for Agents：エージェントに PC を1台
+# Windows 365 for Agents：エージェント専用のクラウド PC
 
-- API のない業務アプリも、**管理されたクラウド PC 上でエージェントが画面を操作**
-- サインインは**専用の agent user**。パスワード無しで、**本人ではなく agent user の権限**で動く
-- 本体は今年（"earlier this year"）すでに 🟢 GA。今回は **Copilot Credits の対象**に（AI の費用とまとめて管理）
+**API の無い業務アプリも、エージェントがクラウド PC の画面を操作して片付ける**
 
-| 追加された点 | 段階 |
+- サインインは**エージェント用のアカウント（agent user）**。動く権限もその ID のもの
+- PC は**使うたびにリセット**。Intune・条件付きアクセスで社員の PC と同じく管理
+- 本体は 2026年6月に 🟢 GA。今回から **Copilot Credits** で支払える（AI の費用とひとまとめ）
+
+| Ignite で増えたもの | 段階 |
 |---|---|
-| エージェントの ID でオンプレミスのアプリにアクセス | 🟡 プレビュー |
-| 常時稼働エージェント向けの永続クラウド PC | 🟡 Frontier プライベートプレビュー |
-| Copilot Studio の Microsoft Copilot harness から利用 | 🔵 12月からプレビュー |
-| Foundry エージェントとの直接統合（MCP 自体は提供済み） | 🔵 2027年初めにプレビュー |
-| エージェントのクラウド PC に条件付きアクセス | 🟢 GA |
+| エージェントの ID で社内（オンプレ）のアプリへ | 🟡 プレビュー |
+| 長時間の自動処理向けの常設クラウド PC | 🟡 限定プレビュー |
+| Copilot Studio（新しい Copilot harness）から利用 | 🔵 12月からプレビュー |
+| Foundry のエージェントから利用 | 🔵 2027年初めにプレビュー |
 
-→ エージェントの「居場所」は **クラウドのホスト・社員の PC・クラウド PC** の3つ
-
-📎 原文: [Windows 365 at Ignite 2026](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006) ／ [Entra at Ignite](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456)
+📎 原文: [Windows 365 at Ignite 2026](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006) ／ [Learn: What's new](https://learn.microsoft.com/windows-365/agents/whats-new) ／ [Entra at Ignite](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456)
 
 ---
 
-# まとめ：Microsoft が描いている世界
+# まとめ：エージェントを「社員のように」迎える
 
-1. **エージェントは「社員」になる** — ID・メールボックス・上司・組織図上の位置を持つ
-2. **居場所は3つ** — クラウド（Foundry・Functions・Runtime）、社員の PC（Windows）、クラウド PC（W365 for Agents）
-3. **管理は1か所に集める** — Agent 365 の台帳に、Microsoft 以外・手元の Claude Code まで載る
-4. **守りはエージェントの外側で** — egress・MXC・GSA・DLP。「AI にお願いする」ではなく「仕組みで縛る」
+> **これからの仕事は、作ることより「どこで動かし、誰として管理するか」を決めること**
 
-> **作ることより「どこで動かし、誰として管理するか」を決めることが、私たちの仕事になる。**
+| | Microsoft が用意したもの |
+|---|---|
+| 👤 **誰として** | エージェント専用の ID。上司やメールボックスも持てる |
+| 📍 **どこで** | クラウド・社員の PC・クラウド PC の3か所 |
+| 📋 **管理** | Agent 365 の台帳に集約（他社製・手元の Claude Code も） |
+| 🛡️ **守り** | 権限の境界は**エージェントの外側**で強制する |
 
 ハイブリッドクラウド研究会らしく言えば：**AI もハイブリッドになった**
 
 ---
 
-# 明日からできること
+# 明日からできること：まず「数えて、見つける」
 
-- **自社のエージェントを数える**：Agent 365 / M365 管理センターに何が載っているか
-- **手元の AI を見つける**：社員の PC で Claude Code・Copilot CLI が動いていないか
-- **「本人の権限で動いている AI」を前提に**、データ保護と書き込み操作の制御を考える
-- **発表を読むときは段階を見る**：GA / プレビュー / 予定、そしてテナントへの展開状況
-- 詳しい総覧：[Ignite 2026 総まとめ（note・胡田）](https://note.com/ebibibi/n/n9ca73fe82cdd)
+- **数える**：M365 管理センター ＞ エージェント で社内のエージェント台帳を見る
+- **見つける**：社員 PC の Claude Code・Copilot CLI を Defender / GSA で発見 🟡
+- **守る**：手元の AI は**本人の権限**で動く前提で、データ保護と書き込み制限を考える
+- **段階を見る**：🟢 GA / 🟡 プレビュー / 🔵 予定、自分のテナントに来ているか
+
+📎 原文: [エージェント台帳（Learn）](https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview) ／ 詳しい総覧: [Ignite 2026 総まとめ（note・胡田）](https://note.com/ebibibi/n/n9ca73fe82cdd)
 
 ---
 
