@@ -2,7 +2,7 @@
 marp: true
 theme: default
 paginate: true
-header: "HCCJP 第80回 | Ignite 2026 — AIエージェントの世界観"
+header: "HCCJP 第80回 | Microsoft Ignite 2026 振り返り"
 footer: "ハイブリッドクラウド研究会"
 style: |
   section, section h1, section h2, section h3, section p, section li, section td, section th, section blockquote {
@@ -16,6 +16,134 @@ style: |
   section h1 { color: #0078d4; }
 ---
 
+<!-- _header: "" -->
+<!-- _footer: "" -->
+<!-- _paginate: false -->
+
+![bg](cover.png)
+
+<!--
+【13:55〜 待機画面】このページを出したまま配信開始。
+・高添さんが Teams 会議に入っているか、音声と画面共有を確認
+・YouTube Live が始まっているか、チャットが開いているか確認
+-->
+
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+![w:160](hcc-logo.png)
+
+# HCCJP 第80回勉強会
+
+## Microsoft Ignite 2026 振り返り
+## 基盤とAI、私たちの注目ポイント
+
+**2026年12月11日（金）14:00〜15:30**
+
+ハイブリッドクラウド研究会
+
+<!--
+【14:00 オープニング】配信が見えているか、音が出ているかをチャットで確認。
+今日は2本立て：前半は高添さんの基盤（Adaptive Cloud）編、後半は胡田の AI エージェント編。
+-->
+
+---
+
+![bg right:28% 75%](hcc-logo.png)
+
+# HCCJP とは
+
+**ハイブリッドクラウド研究会**（hybrid cloud community）
+
+- **Azure × ハイブリッドクラウド × 生成AI** のコミュニティ
+- 毎月**第2金曜日 14:00〜** オンライン勉強会（YouTube Live）
+- 企業・個人問わず、どなたでも参加できます
+- **登壇・事例共有・構成相談、歓迎です** 🙌
+
+### 司会：胡田 昌彦
+日本ビジネスシステムズ / Microsoft MVP
+
+<!-- ここは30秒。長くしない。 -->
+
+---
+
+<!-- _class: lead -->
+
+# 📺 チャンネル登録をお願いします！
+
+## YouTube「HCCJP」チャンネル
+
+### https://www.youtube.com/@hccjp
+
+毎月の勉強会は**アーカイブを全部公開**しています
+
+🔔 通知をオンにすると、次回のライブも見逃しません
+
+<!-- 【14:02】高評価もお願いします、と一言添えて次へ。 -->
+
+---
+
+# 本日のアジェンダ
+
+| 時刻 | セッション | スピーカー |
+|------|-----------|-----------|
+| 14:00 | オープニング | 胡田 |
+| 14:05 | **Ignite 2026 注目アップデート — Adaptive Cloud 編** | 高添 修 氏 |
+| 14:40 | Q&A | 高添 修 氏 |
+| 14:45 | **AIエージェントは「どこで動かし、誰として管理するか」へ** | 胡田 昌彦 |
+| 15:20 | Q&A | 胡田 昌彦 |
+| 15:25 | クロージング・次回告知 | 胡田 |
+
+<!-- 高添さんの Q&A が押しても 14:45 で切り替える。 -->
+
+---
+
+<!-- _class: small -->
+
+# 今日のリンク
+
+| | URL |
+|---|---|
+| 🗳️ **質問・コメント（FlowAsk）** | https://flowask.ebisuda.net/e/844383 |
+| 📺 YouTube Live | https://www.youtube.com/watch?v=zZk_JwX-kWo |
+| 📄 Connpass | https://hybridcloud.connpass.com/event/415017/ |
+| 🌐 HCCJP 公式サイト | https://www.hccjp.org/ |
+
+**質問は FlowAsk でも YouTube のチャットでも OK です。** FlowAsk は匿名で書けます。
+
+<!-- 【14:03】FlowAsk の URL を YouTube チャットにも貼る。 -->
+
+---
+
+<!-- _class: lead -->
+
+# セッション1
+
+## Ignite 2026 注目アップデート
+## Adaptive Cloud 編
+
+### 高添 修 氏（日本マイクロソフト株式会社）
+
+Azure Local / Azure Arc / Windows Server / Azure SRE Agent
+
+<!-- 【14:05】高添さんへ画面共有を切り替える。切り替え後に音声と画面が出ているか必ず確認。 -->
+
+---
+
+<!-- _class: lead -->
+
+# Q&A
+
+## 高添さんへの質問はこちらへ 🙋
+
+FlowAsk・YouTube チャット、どちらからでもどうぞ
+
+<!-- 【14:40〜14:45】14:45 に胡田パートへ切り替える。 -->
+
+---
+
 <!-- _class: lead -->
 
 # AIエージェントは「どこで動かし、誰として管理するか」へ
@@ -25,6 +153,38 @@ style: |
 HCCJP 第80回勉強会｜2026年12月11日
 
 胡田 昌彦
+
+<!-- 【14:45】画面共有を胡田に切り替える。音声と画面を確認。 -->
+
+---
+
+![bg right:28% 70%](ebi-icon.png)
+
+# 自己紹介
+
+## 胡田 昌彦（えびすだ まさひこ）
+
+- 日本ビジネスシステムズ株式会社
+- Microsoft MVP（Cloud and Datacenter Management / Microsoft Azure）
+- HCCJP 主幹事
+- 最近は **AIエージェント（Claude Code）に開発・運用のほぼすべてを任せる** 生活
+
+### 📺 YouTube：https://www.youtube.com/@ebibibi
+Windows・Microsoft 365・Azure・生成AI を解説と実演で（「えびすだまさひこ」で検索）
+
+<!-- ここは30秒。 -->
+
+---
+
+# 🎓 Ebi Study：技術を、使える順番で。
+
+- Windows・Microsoft 365・Azure から**生成AI**まで
+- 公式情報と日本語の解説動画を、「**次に何を学ぶか**」が見える順番に組み直した学習サイト
+- **学習マップと無料動画は登録なしで読めます**
+
+## 👉 https://ebistudy.net/
+
+<!-- 今日の話の土台（Entra・Windows・Azure の基礎）を順番に学び直したい人向け、と一言。 -->
 
 ---
 
@@ -513,8 +673,40 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 
 <!-- _class: lead -->
 
-# ありがとうございました
+# Q&A
 
-Q&A（5分）
+## 胡田への質問はこちらへ 🙋
 
-胡田 昌彦｜HCCJP 第80回
+FlowAsk・YouTube チャット、どちらからでもどうぞ
+
+<!-- 【15:20〜15:25】 -->
+
+---
+
+![bg right:30% 70%](hcc-logo.png)
+
+# ご参加ありがとうございました！
+
+- 登壇いただいた **高添さん**、ありがとうございました 👏
+- HCCJP は **Azure × ハイブリッドクラウド × 生成AI** のコミュニティ
+- **登壇者・事例共有 募集中！** 「うちのこの話、してみたい」をぜひ 🙌
+- Connpass：https://hybridcloud.connpass.com/
+- アーカイブ：https://www.youtube.com/@hccjp
+
+## 次回：第81回（2027年1月・第2金曜 14:00〜）
+詳細は Connpass でお知らせします
+
+<!-- 【15:25】アーカイブが YouTube に残ることを伝える。 -->
+
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+![w:160](hcc-logo.png)
+
+# 📺 チャンネル登録・高評価をお願いします！
+
+### https://www.youtube.com/@hccjp
+
+また来月、YouTube Live でお会いしましょう 👋
