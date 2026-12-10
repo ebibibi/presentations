@@ -247,20 +247,20 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 <!-- _class: small -->
 
-# いつどれを使う？（胡田の整理）
+# いつどれを使ってAIエージェントを作る？（胡田の整理）
 
 | こういうとき | 第一候補 | 段階 |
 |---|---|---|
-| コードを書かずに業務部門が作る(※Azure使えない人) | **Copilot Studio** | 🟢 GA（順次展開） |
-| 会話するエージェントを設定中心で作る | **Foundry Prompt agent** | 🟢 GA（harness は 🟡） |
+| ノーコードで業務部門が作る(※Azure使えない人) | **Copilot Studio** | 🟢 GA（順次展開） |
+| 会話するエージェントをノーコードで作る | **Foundry Prompt agent** | 🟢 GA（harness は 🟡） |
 | 会話するエージェントを自分のコードで作る | **Foundry Hosted agent** | 🟢 GA |
-| それを**同僚**として Teams・メールで働かせる | Hosted agent を **Autopilot** で公開 | 🟡 Frontier |
+| それを**同僚**として Teams等で働かせる | Hosted agent を **Autopilot** で公開 | 🟡 Frontier |
 | イベントで動く処理の中に AI を入れる | **Functions Hosted Skills** | 🟡 プレビュー |
-| 自社アプリに harness を組み込む | **Microsoft Copilot SDK 2.0** | 🟢 GA |
+| 自社アプリに AI を組み込む | **Microsoft Copilot SDK 2.0** | 🟢 GA |
 | API の無いアプリを**画面操作**させる | **Windows 365 for Agents** | 🟢 GA |
 | **管理する**（どれで作っても） | **Agent 365** | 機能ごとに異なる |
 
-- 「チャットは Foundry、処理は Functions」は大筋正しい。つまり **実行基盤と管理を自作する時代が終わった**
+- **実行基盤と管理を自作する時代が終わった。ハーネスの自作も終わりつつある。**
 
 📎 原文: [Foundry](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) ／ [Copilot SDK 2.0](https://news.microsoft.com/events/ignite/2026/book-of-news/) ／ [Copilot Studio](https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/11/17/microsoft-ignite-2026-introducing-dynamics-365-in-copilot/) ／ [Hosted skills](https://learn.microsoft.com/en-us/azure/azure-functions/functions-hosted-skills)
 
@@ -282,14 +282,14 @@ Copilot Code で作り、Copilot Managed Runtime で統制下に置く
 |---|---|---|
 | **Copilot Code** | 話すとアプリができる | 🔵「数週間で GA」と発表（12/3 の Learn は Frontier プレビュー） |
 | **Managed Runtime** | Microsoft がホスト。Entra 認証・共有・接続ポリシー・監査 | 🟢 **GA**（テナントへ順次展開） |
-| Fabric 連携 | アプリのデータ保存先 | 🟡 Frontier 公開プレビュー |
-| Studio の CLI 発行 | ローカル開発 → Copilot Studio へ | 🟡 公開プレビュー |
-| Code Agents | Runtime 上で自作エージェント | 🟡 アーリーアクセス（申込制） |
+| ＋ **Fabric** | アプリの**データ保存先**の選択肢に | 🟡 Frontier 公開プレビュー |
+| ＋ **Code Agents** | **コードで書いたエージェント**も置ける | 🟡 アーリーアクセス（申込制） |
 
 > "Microsoft Copilot Managed Runtime is generally available and beginning to roll out to tenants."
 
 - **作る場所と動かす場所を分けた**のがミソ。Cowork・Studio・GitHub Copilot・他社ツールで作っても同じ基盤へ
 - 統制があっても**アプリの中身の正しさの確認は別**
+- （別件）Copilot Studio の**エージェント**をローカルで作り CLI で発行、も同時発表 🟡
 
 📎 原文: [Runtime GA](https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846) ／ [Copilot Code（Learn）](https://learn.microsoft.com/en-us/copilot/code/overview) ／ [既定の統制](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance)
 
