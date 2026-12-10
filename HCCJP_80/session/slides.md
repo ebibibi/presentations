@@ -329,7 +329,7 @@ Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・Global Secure Acc
 （2026年5月の提供開始から、世界の企業が **5,000万超のエージェント**を登録済み）
 
 - 入口は **M365 管理センター**。Entra・Defender・Purview と連携
-- **他社製も載る**（Salesforce・Google・OpenAI など）→ **Entra Agent ID** を自動付与 🟡
+- **他社製も載る**（Salesforce・Google・OpenAI など）→ 見分けるための **ID（名札）** を自動付与 🟡
 
 | 主な新機能 | 段階 |
 |---|---|
@@ -346,16 +346,19 @@ Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・Global Secure Acc
 
 # 手元の Claude Code も「管理対象」になる
 
-PC で動く AI エージェントを、会社が **見つけて・ID を付けて・止められる**
+PC で動く AI エージェントを、会社が **見つけて・名札を付けて・危ない動きを止められる**
 
 | | できること | 段階 |
 |---|---|---|
 | 見つける | **60種類以上**を検出（Claude Code、Copilot CLI、Codex…）<br>PC は Defender、通信は GSA（Global Secure Access＝通信の関所） | 🟢 Defender<br>🟡 GSA |
-| ID | 見つけたエージェントに **Entra Agent ID** を自動付与 | 🟡 プレビュー |
-| 止める | 条件付きアクセスで **本人** と **代わりに動くエージェント** を別扱い<br>→ 危ないエージェントだけ止め、本人は仕事を続ける | 🟡 プレビュー |
+| 名札 | 見つけたエージェントに **見分けるための ID** を自動付与<br>（台帳用。サインインには使わないので、これだけでは縛れない） | 🟡 プレビュー |
+| 止める | **Defender**：実行中に割り込み、危ない指示・操作を止める<br>**GSA**：エージェントが出した通信だけ止める | 🟡 プレビュー |
 | 片付け | **60日使われない**エージェント ID を自動で無効化 | 🟢 GA |
 
-📎 原文: [Entra at Ignite 2026](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456) ／ [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)
+- 条件付きアクセスが効くのは、エージェント自身が **Agent ID で Entra にサインインするときだけ**
+- 手元の MCP・スキルの設定は **見えるだけ**。台帳から止められるのはゲートウェイ経由の MCP
+
+📎 原文: [Entra at Ignite 2026](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456) ／ [名札は ID ではない](https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms#agent-id) ／ [Defender の実行時保護](https://learn.microsoft.com/defender-endpoint/ai-agent-runtime-protection-overview) ／ [台帳から MCP を止める](https://learn.microsoft.com/azure/ai-gateway/agent-365)
 
 ---
 
