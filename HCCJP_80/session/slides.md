@@ -184,6 +184,28 @@ Foundry ／ Functions Hosted Skills ／ Copilot Studio ／ Copilot SDK
 
 ---
 
+<!-- _class: small -->
+
+# お金の話：「定額」から「クレジット従量」へ寄ってきた
+
+- 共通通貨は **Copilot Credits**。従量なら **1クレジット＝$0.01**（月100クレジット≒$1）
+- 払い方：**従量（Azure サブスク経由）**／前払いパック（月25,000）／1年前払い **P3**（割引）
+
+| 定額（ユーザーライセンス） | 従量（Copilot Credits） |
+|---|---|
+| Copilot Chat・Office アプリの Copilot | **Cowork・Code・Autopilot** |
+| 「Auto」モード（一部モデルは上限付き） | SharePoint／OneDrive の**大量・自動の作業** |
+| ＝ **日常の AI 作業** | Work IQ API・Managed Runtime・W365 for Agents・新しいモデル |
+
+- 従量も**ライセンスが前提**＝「定額の上に従量が乗る」二階建て
+- **長く・自律的に動くエージェント的な仕事はほぼ全部クレジット**。新機能もこちら側に増えていく
+- 管理者は**支出ポリシー**で上限を決める。「**新サービスに自動適用**」が既定でオン
+- Microsoft の考え方：従量分は **IT の一括購入より事業部門の予算**向き
+
+📎 原文: [定額と従量（USL と UBB）](https://learn.microsoft.com/copilot/plan/user-subscription-license-usage-based-billing) ／ [従量課金の対象サービス](https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits) ／ [P3 前払い](https://learn.microsoft.com/azure/cost-management-billing/reservations/copilot-credit-p3)
+
+---
+
 # Azure Functions Hosted Skills：ロジックが Markdown になる
 
 - `.agent.md` に **自然文の指示＋トリガー＋ツール** を書く → それが1つの関数になる
