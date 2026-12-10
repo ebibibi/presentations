@@ -461,7 +461,7 @@ Windows Hybrid Intelligence ／ Windows 365 for Agents
 | エージェントの ID で社内（オンプレ）のアプリへ | 🟡 プレビュー |
 | 長時間の自動処理向けの常設クラウド PC | 🟡 限定プレビュー |
 | Copilot Studio（新しい Copilot harness）から利用 | 🔵 12月からプレビュー |
-| Foundry のエージェントから利用 | 🔵 2027年初めにプレビュー |
+| Foundry のエージェントに**簡単につなぐ設定** | 🔵 2027年初めにプレビュー |
 
 📎 原文: [Windows 365 at Ignite 2026](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006) ／ [Learn: What's new](https://learn.microsoft.com/windows-365/agents/whats-new) ／ [Entra at Ignite](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456)
 
