@@ -321,7 +321,7 @@ Copilot Code で作り、Copilot Managed Runtime で統制下に置く
 
 # 3. 管理する
 
-Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・GSA
+Agent 365 ／ Entra Agent ID ／ Purview・Defender・Intune・Global Secure Access（GSA）
 
 ---
 
@@ -355,12 +355,31 @@ PC で動く AI エージェントを、会社が **見つけて・ID を付け�
 
 | | できること | 段階 |
 |---|---|---|
-| 見つける | **60種類以上**を検出（Claude Code、Copilot CLI、Codex…）<br>PC は Defender、通信は GSA（Entra の通信の関所） | 🟢 Defender<br>🟡 GSA |
+| 見つける | **60種類以上**を検出（Claude Code、Copilot CLI、Codex…）<br>PC は Defender、通信は GSA（Global Secure Access＝通信の関所） | 🟢 Defender<br>🟡 GSA |
 | ID | 見つけたエージェントに **Entra Agent ID** を自動付与 | 🟡 プレビュー |
 | 止める | 条件付きアクセスで **本人** と **代わりに動くエージェント** を別扱い<br>→ 危ないエージェントだけ止め、本人は仕事を続ける | 🟡 プレビュー |
 | 片付け | **60日使われない**エージェント ID を自動で無効化 | 🟢 GA |
 
 📎 原文: [Entra at Ignite 2026](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-entra-helps-you-stay-ahead-/4556456) ／ [Agent 365](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)
+
+---
+
+<!-- _class: small -->
+
+# GSA は「人の通信」と「AI の通信」をどう見分ける？
+
+**通信の中身ではなく、PC の上で「どのプロセスが出した通信か」を見ている**
+
+| どこで | 何を見て判断するか |
+|---|---|
+| ① PC の **GSA クライアント** | 通信ごとに、出したプロセスの情報を付けてクラウドへ送る |
+| ② PC の **Defender** | 動いているプロセスから「Claude Code」「Copilot CLI」などの種類を特定 |
+| ③ クラウドの **GSA** | 種類が不明でも、LLM・MCP への通信の振る舞いで判定 |
+
+- 対象は **GSA クライアントを入れた Windows PC だけ**（拠点経由の通信は不可）
+- 通信の中身まで見るので **TLS 検査が前提**。どれも 🟡 プレビュー
+
+📎 原文: [AI エージェントの発見（GSA）](https://learn.microsoft.com/entra/global-secure-access/concept-ai-agent-discovery) ／ [通信元の種類で絞る](https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering#configure-source-traffic-type-filtering) ／ [Defender のローカルエージェント発見](https://learn.microsoft.com/defender-endpoint/local-agent-discovery-overview)
 
 ---
 
