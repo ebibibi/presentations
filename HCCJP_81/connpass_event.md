@@ -64,7 +64,7 @@
 
 YouTube Live（HCCJPチャンネル）で配信します。参加登録なしでもご覧いただけますが、資料共有や次回のご案内のためConnpassからの参加登録をおすすめします。
 
-配信URL: （承認後に配信枠を作って記入）
+配信URL: https://www.youtube.com/watch?v=Dgcq4Dg1mpE
 
 ## 🙌 こんな方におすすめ
 

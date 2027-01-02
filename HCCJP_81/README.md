@@ -7,7 +7,7 @@
 - **テーマ**: AIにどこまで任せてる？ 胡田の検証環境を見ながら新年ゆるっと雑談会
 - **Connpass**: TBD
 - **FlowAsk**: https://flowask.ebisuda.net/e/632416
-- **YouTube Live**: TBD
+- **YouTube Live**: https://www.youtube.com/watch?v=Dgcq4Dg1mpE
 
 ## 概要
 
@@ -59,7 +59,7 @@ Azure Local、Azure Arc、Windows Server関連の最新情報をお伝えいた�
 
 ## 視聴方法
 
-- **YouTube Live**: TBD
+- **YouTube Live**: https://www.youtube.com/watch?v=Dgcq4Dg1mpE
 - チャンネル登録をお願いします！
 
 ## 主催
