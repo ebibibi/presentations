@@ -1,7 +1,5 @@
 [
-  {"key": "usage", "title": "いま、AIをどのくらい使っていますか？", "description": "始まる前にどうぞ。匿名です。", "type": "choice", "visibleIn": ["pre", "live"], "singleResponse": true, "anonymousAllowed": true,
-   "choices": [{"label": "毎日、仕事を任せている"}, {"label": "毎日、相談や調べものに使う"}, {"label": "ときどき使う"}, {"label": "これから使いたい"}]},
-  {"key": "howto", "title": "AIをどう使っていますか？ ひとことで教えてください", "description": "仕事でも趣味でも。「これは任せられなかった」も歓迎です。", "type": "text", "visibleIn": ["pre", "live"], "anonymousAllowed": true},
-  {"key": "boundary", "title": "AIに、どこまで任せられますか？", "description": "仕事の環境を思い浮かべて、いちばん近いものをどうぞ。", "type": "choice", "visibleIn": ["live"], "singleResponse": true, "anonymousAllowed": true,
-   "choices": [{"label": "調べるところまで"}, {"label": "提案するところまで"}, {"label": "人が承認したら実行"}, {"label": "全部おまかせ（あとで報告）"}]}
+  {"key": "usage", "title": "いま、AIをどのくらい使っていますか？", "description": "始まる前にどうぞ。匿名です。", "type": "choice", "visibleIn": ["pre", "live"], "singleResponse": true, "anonymousAllowed": true, "choices": [{"label": "毎日、仕事を任せている"}, {"label": "毎日、相談や調べものに使う"}, {"label": "ときどき使う"}, {"label": "これから使いたい"}]},
+  {"key": "howto", "title": "AIをどう使っていますか？ ひとことで教えてください", "description": "仕事でも趣味でも。「こんなことまでできた！」も大歓迎です。", "type": "text", "visibleIn": ["pre", "live"], "anonymousAllowed": true},
+  {"key": "wish", "title": "次は、AIに何をお願いしてみたいですか？", "description": "「こんなこともできるのかな？」を気軽にどうぞ。", "type": "text", "visibleIn": ["pre", "live"], "anonymousAllowed": true}
 ]
