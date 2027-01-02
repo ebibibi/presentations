@@ -1,0 +1,11 @@
+A clean, high-end 16:9 key visual for a relaxed Japanese New Year online meetup of IT engineers. Deep navy (#08111F) night background.
+
+ABSOLUTELY NO TEXT. No letters, words, numbers, labels, logos, watermarks, signs or captions of any language anywhere. Screens show only abstract glowing shapes.
+
+STRICT LAYOUT — the left 48% of the canvas must stay almost EMPTY:
+- LEFT 48%: nearly flat deep navy gradient. No objects, no glow sources. Large headline text will be added later.
+- RIGHT 52%: the entire illustration lives here, with comfortable margins.
+
+Illustration on the right side only: a cozy home lab at New Year. A small friendly white robot sits under a warm kotatsu table with a laptop, a bowl of mandarin oranges and a steaming cup of tea on the table. Behind it, a compact rack of home-lab servers with soft cyan lights, and through a round window a first sunrise of the year behind Mount Fuji glowing warm amber. A small kagami mochi sits on top of the server rack. Several small floating translucent panels around the robot with abstract icons (a server, a cloud, a shield, a play button) show that it is quietly doing many jobs at once.
+
+Style: premium soft 3D illustration, warm amber light against cool navy and cyan, gentle bloom, relaxed and welcoming mood, high contrast between the empty left side and the illuminated right side.
